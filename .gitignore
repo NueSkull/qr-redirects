@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Local settings and secrets
+local.settings.json
+.python_packages/
+
+# Debug and Log files
+*.log
+.vscode/
+.idea/
+.env
+
+# Build outputs
+dist/
+build/
+out/
+
+# Azure Functions specific
+bin/
+obj/
