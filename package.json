@@ -2,10 +2,9 @@
   "name": "Ralawise QR Codes",
   "version": "1.0.0",
   "description": "Handling of QR code links and redirects",
-  "main": "index.js",
+  "main": "src/functions/*.js",
   "scripts": {
-    "start": "func start",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "func start"
   },
   "dependencies": {
     "@azure/functions": "^4.0.0",

@@ -10,6 +10,7 @@ local.settings.json
 .vscode/
 .idea/
 .env
+host.json
 
 # Build outputs
 dist/

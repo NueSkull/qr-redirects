@@ -1,33 +1,38 @@
 const { app } = require('@azure/functions');
 const { TableClient } = require("@azure/data-tables");
 
-// Connection string should be in your Environment Variables (local.settings.json)
 const connectionString = process.env.AzureWebJobsStorage;
-const client = TableClient.fromConnectionString(connectionString, "LinkTable");
 
-app.http('GetLinkData', {
+app.http('getLinkData', {
     methods: ['GET'],
     authLevel: 'anonymous',
     handler: async (request, context) => {
+        if (!connectionString) {
+            return { status: 500, body: "Storage connection string is not defined." };
+        }
+
+        const client = TableClient.fromConnectionString(connectionString, "LinkTable");
         const linkParam = request.query.get('linkID');
 
         if (!linkParam) {
-            return { status: 400, body: "Please pass a linkID parameter." };
+            return { status: 400, body: "Missing linkID parameter." };
         }
 
         try {
-            // Fetch the specific entity using PartitionKey and RowKey
             const entity = await client.getEntity("Links", linkParam);
             
+            // This is the server-side equivalent of window.location.href
             return {
-                status: 200,
-                jsonBody: {
-                    id: entity.rowKey,
-                    value: entity.TargetValue
+                status: 302,
+                headers: {
+                    'Location': entity.TargetValue
                 }
             };
         } catch (error) {
-            return { status: 404, body: "Link parameter not found in database." };
+            return { 
+                status: 404, 
+                body: `The link ID '${linkParam}' was not found.` 
+            };
         }
     }
 });
