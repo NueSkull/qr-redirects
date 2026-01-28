@@ -7,7 +7,7 @@ local.settings.json
 
 # Debug and Log files
 *.log
-.vscode/
+
 .idea/
 .env
 host.json
