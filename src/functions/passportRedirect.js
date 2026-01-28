@@ -11,7 +11,7 @@ app.http('passport-redirect', {
         const code = request.query.get('code');
 
         if (!code) {
-            return { status: 400, body: "Missing code." };
+            return { status: 400, body: "Please provide a product code, for example JH001." };
         }
 
         try {

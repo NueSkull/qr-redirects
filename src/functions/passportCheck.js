@@ -11,7 +11,7 @@ app.http('passport-check', {
         const productCode = request.query.get('code');
 
         if (!productCode || productCode.length < 5) {
-            return { status: 400, body: "Please provide a 5-character product code." };
+            return { status: 400, body: "Please provide a product code, for example JH001." };
         }
 
         const prefix = productCode.substring(0, 5);
@@ -45,7 +45,7 @@ app.http('passport-check', {
                 }
             };
         } catch (error) {
-            return { status: 500, body: "Error querying database." };
+            return { status: 500, body: "Error." };
         }
     }
 });
