@@ -12,7 +12,7 @@ app.http('getLinkData', {
         }
 
         const client = TableClient.fromConnectionString(connectionString, "LinkTable");
-        const linkParam = request.query.get('linkID');
+        const linkParam = request.query.get('product');
 
         if (!linkParam) {
             return { status: 400, body: "Missing linkID parameter." };
