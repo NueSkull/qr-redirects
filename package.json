@@ -1,17 +1,16 @@
 {
-  "name": "Ralawise QR Codes",
-  "version": "1.0.0",
+  "name": "ralawise-qr-codes",
+  "version": "1.1.0",
   "description": "Handling of QR code links and redirects",
-  "main": "src/functions/*.js",
+  "main": "src/index.js",
   "scripts": {
-    "start": "func start"
+    "start": "func start",
+    "test": "echo \"No tests yet\""
   },
   "dependencies": {
-    "cors": "^2.8.5",
+    "@azure/data-tables": "^13.2.2",
     "@azure/functions": "^4.0.0",
-    "@azure/data-tables": "^13.2.2"
-  },
-  "keywords": [],
-  "author": "Mark Travers - Ralawise",
-  "license": "ISC"
+    "basic-ftp": "^5.2.0",
+    "csv-parse": "^6.1.0"
+  }
 }

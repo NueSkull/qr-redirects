@@ -1,12 +1,6 @@
 const { app } = require('@azure/functions');
 const { TableClient, odata } = require("@azure/data-tables");
-const cors = require("cors");
-const allowedOrigins = /^https?:\/\/(?:shop\.ralawise\.com)$/;
-const corsOptions = {
-  origin: allowedOrigins,
-  optionsSuccessStatus: 200 
-}
-app.use(cors(corsOptions));
+
 const connectionString = process.env.AzureWebJobsStorage;
 const client = TableClient.fromConnectionString(connectionString, "LinkTable");
 
