@@ -10,7 +10,6 @@ local.settings.json
 
 .idea/
 .env
-host.json
 
 # Build outputs
 dist/

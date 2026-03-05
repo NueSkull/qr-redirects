@@ -1,9 +1,10 @@
 {
     "azureFunctions.deploySubpath": ".",
-    "azureFunctions.postDeployTask": "npm install (functions)",
     "azureFunctions.projectLanguage": "JavaScript",
     "azureFunctions.projectRuntime": "~4",
     "debug.internalConsoleOptions": "neverOpen",
     "azureFunctions.projectLanguageModel": 4,
+    "azureFunctions.scmDoBuildDuringDeployment": true,
+    "azureFunctions.postDeployTask": "npm install (functions)",
     "azureFunctions.preDeployTask": "npm prune (functions)"
 }
